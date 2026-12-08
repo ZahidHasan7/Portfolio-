@@ -1,0 +1,23 @@
+# Repo-root config, used only by the Netlify site "zahidhasan7" (its base directory is empty in the UI).
+# Sites that set their own base directory (zahid7, zahid7-ai) read the netlify.toml inside that folder instead.
+# This makes zahidhasan7.netlify.app serve the AI-engineer portfolio.
+[build]
+  base    = "ai-engineer"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
