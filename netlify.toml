@@ -1,0 +1,3 @@
+[build]
+  command = "npm --prefix ai-engineer ci && npm --prefix ai-engineer run build"
+  publish = "ai-engineer/dist"

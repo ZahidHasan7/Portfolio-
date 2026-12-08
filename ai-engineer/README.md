@@ -1,4 +1,4 @@
-# AI-engineer portfolio (zahid7-ai.netlify.app)
+# AI-engineer portfolio (zahidhasan7.netlify.app)
 
 Personal portfolio site: an AI software engineer's selected work, case studies, experience and research.
 React 19 + Vite + Tailwind CSS, prerendered to static HTML at build time and hosted on Netlify.
@@ -91,9 +91,10 @@ Imports use the `@/` alias for `src/` (configured in `vite.config.js` and `jscon
 
 ## Deployment (Netlify)
 
-Netlify site `zahid7-ai`. In its settings the **base directory is `ai-engineer`**; `netlify.toml` (in this folder)
-runs `npm ci && npm run build`, publishes `dist/` (relative to the base directory), pins Node 20, and adds caching and
-security headers. Netlify skips this site's build when nothing under `ai-engineer/` changed.
+The `zahidhasan7` Netlify site builds from the repository root on `three-sites`. The root `netlify.toml` runs the
+locked install and build in `ai-engineer/` and publishes `ai-engineer/dist/`. When deploying this app separately,
+set the base directory to `ai-engineer` to use the configuration in this folder. `public/_headers` provides the
+caching and security headers in either setup.
 
 1. Run `npm run check` locally.
 2. Push the branch to GitHub; Netlify builds it (a branch deploy or deploy preview, if enabled).

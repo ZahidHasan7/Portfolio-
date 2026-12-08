@@ -6,7 +6,7 @@ One repository, three independently deployed portfolio sites. Each lives in its 
 | Site | Folder | Netlify site | URL | Status |
 |---|---|---|---|---|
 | Industry | `my-portfolio/` | `zahid7` | https://zahid7.netlify.app | Live |
-| AI engineer | `ai-engineer/` | `zahid7-ai` | https://zahid7-ai.netlify.app | New |
+| AI engineer | `ai-engineer/` | `zahidhasan7` | https://zahidhasan7.netlify.app | Configured |
 | Academic | `academic/` | *(not created yet)* | — | Placeholder |
 
 ## Netlify settings per site
@@ -14,24 +14,25 @@ One repository, three independently deployed portfolio sites. Each lives in its 
 | Site | Base directory | Build command | Publish directory | Production branch |
 |---|---|---|---|---|
 | Industry | `my-portfolio` | `npm install && npm run build` (from its `netlify.toml`) | `dist` | `main` |
-| AI engineer | `ai-engineer` | `npm ci && npm run build` (from its `netlify.toml`) | `dist` | `main` |
+| AI engineer | Repository root | `npm --prefix ai-engineer ci && npm --prefix ai-engineer run build` | `ai-engineer/dist` | `three-sites` |
 | Academic | `academic` | none yet (static placeholder) | `public` | `main` |
 
-Leave **package directory** empty for all three: each folder installs its own dependencies. Netlify reads the
-`netlify.toml` inside the base directory, and publish paths are relative to it.
+Leave **package directory** empty for all three. `zahidhasan7` uses the root `netlify.toml` to build and publish the
+AI engineer portfolio. Sites with a configured base directory use the `netlify.toml` in that directory, with
+publish paths relative to the base.
 
 **Builds stay independent.** When a base directory is set, Netlify compares that folder with its last build and
 skips the build if nothing in it changed. A commit that only touches `ai-engineer/` doesn't rebuild the industry
-site, and the reverse. If a site ever rebuilds unnecessarily, add
+site. If a site ever rebuilds unnecessarily, add
 `ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF ."` to that site's `[build]` section (for the industry
 site, set it in the Netlify UI instead so its folder stays untouched).
 
 ## How to update a version
 
-1. Work on a branch. Change files **only inside that site's folder**.
+1. Work on a branch. Keep app changes inside that site's folder.
 2. Check it builds from a clean install, for example `cd ai-engineer && npm ci && npm run build`.
-3. Open a pull request into `main`. Netlify builds a deploy preview only for sites whose folder changed.
-4. Merge. Only that site rebuilds and deploys.
+3. Open a pull request into the site's production branch. Netlify builds a deploy preview if enabled.
+4. Merge to deploy.
 
 ## How to add a new version
 
@@ -52,4 +53,4 @@ site, set it in the Netlify UI instead so its folder stays untouched).
 
 - `docs/` (local only, not in the repository) — audit, design proposals and reports.
 - `.claude/skills/` — Claude Code project skills used while designing (not part of any site).
-- Root `package.json` / `package-lock.json` — older leftovers, not used by any site's build. Kept unchanged.
+- Root `package.json` / `package-lock.json` — older files; the portfolio builds use their own app dependencies.
