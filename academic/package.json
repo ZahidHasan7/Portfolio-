@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-academic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Academic portfolio for Master's and PhD applications. Static HTML, no dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/",
+    "preview": "npm run build && npx -y serve@14.2.4 dist -l 4180"
+  }
+}
