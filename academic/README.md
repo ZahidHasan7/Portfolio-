@@ -1,16 +1,38 @@
-# Academic portfolio (placeholder)
+# Academic portfolio (Master's / PhD applications)
 
-Not built or deployed yet. This folder reserves the structure so the academic version can be added without
-restructuring the repository.
+A one-page academic site for supervisors and scholarship committees: research interests with open questions,
+publications, research experience, education, awards, and references. It has its own "manuscript" design and shares
+no code with the other two sites.
 
-**Current state:** `public/index.html` is a static "being prepared" page marked `noindex`. `netlify.toml` has no
-build step and publishes `public/`.
+- Static HTML with **no npm dependencies** and no client-side JavaScript. Node 20+ is the only requirement.
+- Light or dark follows the visitor's system setting. Printing the page gives a clean CV.
 
-## When you start building it
+## Layout
 
-1. Create the app in this folder, for example with Vite: `npm create vite@latest . -- --template react`.
-   Keep all its files (including `package.json`) inside `academic/`, so it stays independent of the other sites.
-2. Update `netlify.toml`: `command = "npm ci && npm run build"`, `publish = "dist"`.
-3. Check it builds from a clean install: `cd academic && npm ci && npm run build`.
-4. Create a new Netlify site linked to this repository with **base directory `academic`** and production branch `main`
-   (see the root README for the full checklist).
+| Path | What it is |
+| --- | --- |
+| `src/content.mjs` | All text, links and lists. Edit this to update the site. |
+| `src/render.mjs` | Turns the content into HTML; every string is escaped. |
+| `src/styles.css` | The whole design. |
+| `scripts/build.mjs` | Writes `dist/` (index, 404, robots.txt, sitemap.xml, styles, `public/` files). |
+| `public/` | Copied as-is: favicon, and `cv.pdf` if you add one. |
+| `test/site.test.mjs` | `node --test` checks: escaping, links, ids, metadata, no phone number. |
+
+## Commands
+
+```bash
+npm test          # run the checks
+npm run build     # build into dist/
+npm run preview   # build and serve on http://localhost:4180
+```
+
+## Common updates
+
+- **Add a paper or change a status:** edit `publications` in `src/content.mjs`. Statuses come from `STATUS`.
+- **Add the CV:** put the PDF at `public/cv.pdf`. The header shows a "CV (PDF)" link only when that file exists.
+- **Change the address:** update `SITE_URL` in `src/content.mjs` (it is used for the canonical URL and sitemap).
+
+## Netlify
+
+Base directory `academic`, build command `npm run build`, publish directory `dist`, production branch `main`.
+The settings are also in `netlify.toml`.

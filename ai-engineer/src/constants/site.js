@@ -1,4 +1,4 @@
-export const SITE_URL = "https://zahid7-ai.netlify.app";
+export const SITE_URL = "https://zahidhasan7.netlify.app";
 export const SITE_NAME = "M. M. Zahid Hasan";
 export const LAST_UPDATED = "December 2026";
 
