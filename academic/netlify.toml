@@ -1,0 +1,7 @@
+# Netlify build settings for the academic site (not deployed yet).
+# When you create the Netlify site, set its base directory to "academic".
+# Until a real app exists there is no build step: Netlify publishes public/ as-is.
+# Replace command/publish when you add a framework (e.g. "npm ci && npm run build" and "dist").
+[build]
+  command = "echo 'Academic site: static placeholder, no build step'"
+  publish = "public"

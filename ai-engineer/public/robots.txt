@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zahid7-ai.netlify.app/sitemap.xml

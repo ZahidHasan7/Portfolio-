@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * "Systems sheet" tokens: drafting paper, graphite ink, and one signal colour.
+ * Values are RGB channels so Tailwind can apply opacity.
+ *   --signal      strokes and wires for the active path (decorative, large)
+ *   --accent      the same hue darkened for text and links (>= 4.5:1)
+ */
+:root {
+  --bg: 236 237 233;
+  --surface: 248 248 245;
+  --ink: 23 25 28;
+  --muted: 78 82 90;
+  --line: 190 187 178;
+  --grid: 220 221 216;
+  --signal: 217 72 15;
+  --accent: 166 56 10;
+  --accent-soft: 250 226 212;
+  --on-accent: 255 255 255;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: 17 19 21;
+  --surface: 25 28 31;
+  --ink: 232 230 224;
+  --muted: 163 167 175;
+  --line: 66 71 79;
+  --grid: 33 37 41;
+  --signal: 255 122 61;
+  --accent: 255 146 99;
+  --accent-soft: 61 33 20;
+  --on-accent: 20 10 5;
+  color-scheme: dark;
+}
+
+/* Without JavaScript (or before the theme script runs), follow the system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: 17 19 21;
+    --surface: 25 28 31;
+    --ink: 232 230 224;
+    --muted: 163 167 175;
+    --line: 66 71 79;
+    --grid: 33 37 41;
+    --signal: 255 122 61;
+    --accent: 255 146 99;
+    --accent-soft: 61 33 20;
+    --on-accent: 20 10 5;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    /* Keeps focused and anchored elements clear of the sticky header (WCAG 2.4.11). */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Programmatic focus targets (sections, main) should not show a ring. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Small sentence-case label for definition terms and captions. Mono is reserved for real data. */
+  .label {
+    @apply text-sm font-medium text-muted;
+  }
+
+  /* The drafting grid, used only behind the hero sheet so it stays the page's one bold element. */
+  .drafting-grid {
+    background-image:
+      linear-gradient(rgb(var(--grid)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .display {
+    @apply font-display font-semibold leading-[0.98] tracking-[-0.01em];
+  }
+
+  .link {
+    /* min-h-6 keeps standalone text links at the 24px target size (WCAG 2.5.8). */
+    @apply inline-flex min-h-6 items-center font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+
+  /* A drawn panel: hairline border on sheet white. */
+  .sheet-panel {
+    @apply relative border border-ink/80 bg-surface;
+  }
+
+  /* Registration ticks at the corners, for the hero sheet only. */
+  .registration::before,
+  .registration::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+  }
+
+  .registration::before {
+    top: -6px;
+    left: -6px;
+    border-top: 1px solid rgb(var(--ink));
+    border-left: 1px solid rgb(var(--ink));
+  }
+
+  .registration::after {
+    right: -6px;
+    bottom: -6px;
+    border-right: 1px solid rgb(var(--ink));
+    border-bottom: 1px solid rgb(var(--ink));
+  }
+}
+
+@layer utilities {
+  .theme-icon-dark {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .theme-icon-dark {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .theme-icon-light {
+    display: none;
+  }
+
+  /* Wires are drawn with a dash offset so they can be "traced" when a path activates. */
+  .wire-trace {
+    stroke-dasharray: var(--wire-length, 600);
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wire-trace {
+      animation: wire-trace 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  @keyframes wire-trace {
+    from {
+      stroke-dashoffset: var(--wire-length, 600);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
