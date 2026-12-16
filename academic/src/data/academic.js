@@ -201,8 +201,8 @@ export const publications = [
     role: "Lead author",
     note: "A formal framework for how machine unlearning interacts with hallucination, built from a systematic review of 57 papers.",
     topics: ["Factuality", "Machine unlearning", "Survey"],
-    links: [],
-    linkNote: "Paper and code are not public yet.",
+    links: [{ label: "Code and pilot study", href: "https://github.com/ZahidHasan7/LURSSRC-2026" }],
+    linkNote: "The manuscript is not public yet.",
   },
   {
     id: "banlegit-cite",
