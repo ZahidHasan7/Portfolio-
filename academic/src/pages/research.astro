@@ -69,8 +69,8 @@ const pubFor = (id: string) => publications.find((p) => p.id === id);
       <div class="measure">
         <ul class="bullets" style="margin-bottom:2rem">
           <li>Measure before claiming: execution accuracy for Text-to-SQL, WER and CER at every stage of a speech pipeline, and explicit grounding labels for every citation.</li>
-          <li>Make comparisons fair: participant-level splits that stop the run if data leaks, database-level splits with automated leakage tests for Text-to-SQL, and the same inputs for every method.</li>
-          <li>Write limitations down: the EEG benchmark says it has no results until the experiments have been run, the arXiv agent's grounding check states that it tests topicality, not faithfulness, and SCoT's results are reported as samples of the Spider dev set.</li>
+          <li>Make comparisons fair: participant-level splits that stop the run if data leaks, and the same inputs for every method.</li>
+          <li>Write limitations down: the EEG benchmark says it has no results until the experiments have been run, the arXiv agent's grounding check states that it tests topicality, not faithfulness, and the SCoT case study says where its few-shot examples overlap the test databases.</li>
         </ul>
         <dl class="kv">
           {researchSkills.map((s) => <Fragment><dt>{s.label}</dt><dd>{s.value}</dd></Fragment>)}
