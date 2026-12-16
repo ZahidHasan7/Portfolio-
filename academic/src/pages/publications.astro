@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Publication from "../components/Publication.astro";
+import ContactCard from "../components/ContactCard.astro";
+import { publications, STATUS } from "../data/academic.js";
+const counts = Object.values(STATUS).map((s) => ({ s, n: publications.filter((p) => p.status === s).length }));
+---
+<Base title="Publications" description="Publications and manuscripts by M. M. Zahid Hasan: LLM unlearning and hallucination (Best Paper, LURS 2026), the BanLegit-Cite legal-citation benchmark, and SCoT for Text-to-SQL.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> / Publications</p>
+      <p class="eyebrow">Publications &amp; manuscripts</p>
+      <h1>Publications</h1>
+      <p class="lede">Papers, submissions and manuscripts, with their current status. <strong style="font-weight:600">M. M. Z. Hasan</strong> is bolded in author lists.</p>
+      <div class="pub-badges" style="margin-top:1.25rem">
+        {counts.map((c) => <span class={`badge ${c.s.toLowerCase().replace(/\s+/g, "-")}`}>{c.n} {c.s}</span>)}
+      </div>
+    </div>
+  </header>
+  <section class="section" aria-labelledby="list-t">
+    <div class="wrap">
+      <h2 id="list-t" class="sr-only">Publication list</h2>
+      <ol class="pubs">
+        {publications.map((p) => <Publication pub={p} showCopy />)}
+      </ol>
+      <p style="color:var(--muted);font-size:.92rem;margin-top:1.5rem" class="measure">Preprints and code will be linked here as they become public. For questions about unpublished work, please <a href="#contact">get in touch</a>.</p>
+    </div>
+  </section>
+  <ContactCard />
+</Base>

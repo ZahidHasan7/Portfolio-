@@ -1,0 +1,26 @@
+---
+import Authors from "./Authors.astro";
+interface Props { pub: any; headingLevel?: "h2" | "h3"; showCopy?: boolean }
+const { pub, showCopy = false } = Astro.props;
+const statusClass = pub.status.toLowerCase().replace(/\s+/g, "-");
+const citation = `${pub.authors.join(", ")}. "${pub.title}." ${pub.venue}, ${pub.year}. (${pub.status})`;
+---
+<li class="pub" id={pub.id}>
+  <div class="pub-year">{pub.year}<span class="pub-type">{pub.type}</span></div>
+  <div>
+    <h3>{pub.title}</h3>
+    <Authors authors={pub.authors} />
+    <p class="pub-venue">{pub.venue}</p>
+    <div class="pub-badges">
+      <span class={`badge ${statusClass}`}>{pub.status}</span>
+      {pub.award && <span class="badge award">{pub.award}</span>}
+      {pub.role && <span class="badge">{pub.role}</span>}
+    </div>
+    <p class="pub-note">{pub.note}</p>
+    <div class="pub-links">
+      {pub.links.map((l: any) => <a href={l.href} {...(l.href.startsWith("http") ? { rel: "noopener", target: "_blank" } : {})}>{l.label}{l.href.startsWith("http") && <span class="sr-only"> (opens in a new tab)</span>} →</a>)}
+      {pub.linkNote && <span class="muted">{pub.linkNote}</span>}
+      {showCopy && <button class="copy-cite no-print" type="button" data-copy={citation} data-copied="Citation copied">Copy citation</button>}
+    </div>
+  </div>
+</li>

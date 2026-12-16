@@ -1,0 +1,16 @@
+---
+interface Props { p: any; headingLevel?: string }
+const { p } = Astro.props;
+---
+<article class="project-card">
+  <span class="period">{p.period}</span>
+  <h3><a href={`/projects/${p.slug}/`}>{p.title}</a></h3>
+  <p class="one-liner">{p.oneLiner}</p>
+  <ul class="facts-list">
+    {p.keyFacts.map((f: any) => <li>{f.text}</li>)}
+  </ul>
+  <ul class="chips" aria-label="Tools">
+    {p.stack.slice(0, 6).map((s: string) => <li class="chip">{s}</li>)}
+  </ul>
+  <span class="more" aria-hidden="true">Read the case study →</span>
+</article>

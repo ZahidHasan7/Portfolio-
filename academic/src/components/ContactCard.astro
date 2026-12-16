@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+import { SITE } from "../data/academic.js";
+---
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Open to research-focused Master's and PhD programs in NeuroAI, NLP and machine learning.</h2>
+        <p>Supervisors and admissions committees can reach me by email. Code for most projects is public on GitHub, and the CV has full details.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href={`mailto:${SITE.email}`}><Icon name="mail" /> {SITE.email}</a>
+        <button class="btn btn-secondary" type="button" data-copy={SITE.email}><Icon name="copy" /> Copy email address</button>
+        <a class="btn btn-secondary" href={SITE.cvPath} download={SITE.cvFilename}><Icon name="download" /> Download CV (PDF)</a>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>

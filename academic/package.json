@@ -1,13 +1,23 @@
 {
-  "name": "portfolio-academic",
-  "private": true,
+  "name": "zahid-hasan-academic",
   "version": "1.0.0",
-  "type": "module",
-  "description": "Academic portfolio for Master's and PhD applications. Static HTML, no dependencies.",
-  "engines": { "node": ">=20" },
+  "description": "Academic and research portfolio of M. M. Zahid Hasan",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "node --test test/",
-    "preview": "npm run build && npx -y serve@14.2.4 dist -l 4180"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

@@ -1,0 +1,184 @@
+---
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { SITE, NAV } from "../data/academic.js";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  ogType?: string;
+}
+const {
+  title,
+  description = "M. M. Zahid Hasan — prospective Master's and PhD student in NeuroAI, NLP and machine learning. Research on trustworthy EEG/MEG decoding, reliable AI, machine unlearning, LLM factuality, and code-mixed Bangla–English speech.",
+  noIndex = false,
+  jsonLd,
+  ogType = "website",
+} = Astro.props;
+const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — NeuroAI and NLP research portfolio`;
+const path = Astro.url.pathname;
+const canonical = `${SITE.url}${path}`;
+const ogImage = `${SITE.url}/og-image.png`;
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  image: `${SITE.url}/images/profile-640.webp`,
+  jobTitle: "Prospective graduate student in NeuroAI, NLP and machine learning",
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Shahjalal University of Science and Technology" },
+  knowsAbout: ["NeuroAI", "EEG decoding", "Machine learning evaluation", "Natural language processing", "Large language models", "Hallucination", "Machine unlearning", "Reliable AI", "Text-to-SQL", "Speech recognition"],
+  sameAs: SITE.links.map((l) => l.href),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? person)} />
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) { document.documentElement.dataset.theme = "light"; }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
+          <span class="brand-mark" aria-hidden="true">ZH</span>
+          <span class="brand-name">{SITE.name}<small>NeuroAI · NLP · ML</small></span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            {NAV.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+          <Icon name="sun" class="sun" /><Icon name="moon" class="moon" />
+        </button>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <Icon name="menu" />
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-name">{SITE.name}</p>
+          <p style="margin:0">B.Sc. (Eng.) Software Engineering, SUST · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          <p style="margin:0.35rem 0 0">Last updated {SITE.lastUpdated}.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul>
+            {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            {SITE.links.map((l) => <li><a href={l.href} rel="me noopener" target="_blank">{l.label}<span class="sr-only"> (opens in a new tab)</span></a></li>)}
+            {SITE.otherVersions.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}<span class="sr-only"> (opens in a new tab)</span></a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch {}
+      });
+
+      const menuBtn = document.querySelector<HTMLButtonElement>(".menu-btn");
+      const nav = document.getElementById("site-nav");
+      const setMenu = (open: boolean) => {
+        nav?.classList.toggle("open", open);
+        menuBtn?.setAttribute("aria-expanded", String(open));
+        menuBtn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
+      menuBtn?.addEventListener("click", () => setMenu(!nav?.classList.contains("open")));
+      nav?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) setMenu(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav?.classList.contains("open")) { setMenu(false); menuBtn?.focus(); } });
+
+      const header = document.querySelector(".site-header");
+      const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Smooth scrolling can cancel the browser's first jump to a #section link, so repeat it instantly.
+      const jumpToHash = () => {
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target && window.scrollY === 0) target.scrollIntoView({ behavior: "instant" });
+      };
+      if (document.readyState === "complete") jumpToHash();
+      else window.addEventListener("load", jumpToHash, { once: true });
+
+      document.querySelectorAll<HTMLElement>("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy ?? "";
+          const status = btn.closest(".contact-actions")?.querySelector(".copy-status");
+          const done = btn.dataset.copied ?? "Email address copied";
+          try {
+            await navigator.clipboard.writeText(text);
+            if (status) status.textContent = done;
+            else { const old = btn.textContent; btn.textContent = done; setTimeout(() => (btn.textContent = old), 1800); }
+          } catch {
+            if (status) status.textContent = text;
+          }
+        });
+      });
+
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import ContactCard from "../../components/ContactCard.astro";
+import { featuredProjects } from "../../data/featuredProjects.js";
+import { otherProjects } from "../../data/projects.js";
+import { LINK_LABEL } from "../../data/enums.js";
+import { earlierProjects } from "../../data/academic.js";
+---
+<Base title="Projects" description="Research and engineering projects by M. M. Zahid Hasan: the EEG Decoder Benchmark, SCoT Text-to-SQL, the arXiv Research Agent, Banglish speech R&D, RoadGuardian AI and more, each with evidence-linked case studies.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> / Projects</p>
+      <p class="eyebrow">Projects</p>
+      <h1>Research projects and systems</h1>
+      <p class="lede">Five case studies, each with its constraints, design decisions, results and limitations. Claims are footnoted to the exact file and line in the source code, pinned to a commit.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="cs-t">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Case studies</p><h2 id="cs-t">Featured work</h2></div></div>
+      <div class="project-grid">
+        {featuredProjects.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="other-t">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Engineering</p><h2 id="other-t">Other projects</h2><p>Smaller builds, team projects and hackathon prototypes.</p></div></div>
+      <ul class="mini-grid">
+        {[...otherProjects, ...earlierProjects.map((e) => ({ ...e, period: "Earlier project", links: e.links.map((l) => ({ href: l.href, label: l.label })) }))].map((p: any) => (
+          <li class="mini">
+            <span class="period">{p.period}</span>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <ul class="chips" aria-label="Tools">{p.stack.map((s: string) => <li class="chip">{s}</li>)}</ul>
+            <div class="links">
+              {p.links.length === 0 && <span style="color:var(--muted);font-weight:400">Private repository</span>}
+              {p.links.map((l: any) => <a href={l.href} rel="noopener" target="_blank">{l.label ?? LINK_LABEL[l.type]} ↗<span class="sr-only"> (opens in a new tab)</span></a>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <ContactCard />
+</Base>

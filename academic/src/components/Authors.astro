@@ -1,0 +1,8 @@
+---
+import { SITE } from "../data/academic.js";
+interface Props { authors: string[] }
+const { authors } = Astro.props;
+---
+<p class="pub-authors">{authors.map((a, i) => (
+  <Fragment>{a === SITE.authorName ? <strong>{a}</strong> : a.includes(SITE.authorName) ? <Fragment>{a.split(SITE.authorName)[0]}<strong>{SITE.authorName}</strong>{a.split(SITE.authorName)[1]}</Fragment> : a}{i < authors.length - 1 ? ", " : ""}</Fragment>
+))}</p>
