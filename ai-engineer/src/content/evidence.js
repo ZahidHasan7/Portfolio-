@@ -41,14 +41,18 @@ export const evidence = {
 
   // SCoT
   sqLlm: { label: "Unified LLM client with retry and caching", href: scot("utils_llm.py") },
-  sqSplit: { label: "Database-level data split", href: scot("01_data_split.py") },
-  sqLeakage: { label: "Automated leakage tests", href: scot("02_leakage_tests.py") },
+  sqSplit: { label: "Dev set preparation", href: scot("01_data_split.py") },
+  sqLeakage: { label: "Automated data integrity checks", href: scot("02_leakage_tests.py") },
   sqRunner: { label: "SCoT runner", href: scot("03_run_scot.py") },
   sqEval: { label: "Execution-accuracy evaluator", href: scot("04_evaluation.py") },
   sqAblation: { label: "Ablation runner", href: scot("05_run_ablation.py") },
   sqStages: { label: "The seven SCoT stages", href: scot("thesis_full_explanation.md", 96) },
-  sqResults: { label: "Results: Gemini 2.5 Pro, 600-question sample", href: scot("thesis_full_explanation.md", 173) },
-  sqGpt: { label: "Results: GPT-4o-mini, 500-question sample", href: scot("thesis_full_explanation.md", 588) },
+  sqResults: { label: "Results: five methods, four models, 1,034 questions", href: scot("overall_accuracy_summary.md") },
+  sqDiagnostics: { label: "Stage-by-stage diagnostics", href: scot("analysis_scot_diagnostics/REPORT_ALL.md") },
+  sqAblationReport: { label: "GPT-4o-mini ablation report", href: scot("ablation_study_report.md") },
+  sqPrompts: { label: "Few-shot examples and their databases", href: scot("03_run_scot.py", 770) },
+  sqThesis: { label: "Thesis results: Gemini 2.5 Pro, 600-question sample", href: scot("thesis_full_explanation.md", 173) },
+  sqGpt: { label: "Thesis results: GPT-4o-mini, 500-question sample", href: scot("thesis_full_explanation.md", 588) },
 
   // Banglish speech
   spHarness: { label: "STT experiment runner and leaderboards", href: speech("STT/run_experiment.py") },

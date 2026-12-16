@@ -230,32 +230,32 @@ export const featuredProjects = [
     links: [{ type: LINK_TYPE.CODE, href: "https://github.com/ZahidHasan7/Text_to_SQL" }],
     showcase: {
       type: SHOWCASE.RESULTS,
-      caption: "Execution accuracy, Gemini 2.5 Pro, 600-question sample of the Spider dev set",
+      caption: "Execution accuracy, Gemini 2.5 Flash, all 1,034 Spider dev questions",
       series: [
-        { label: "SCoT", value: 84.33, highlight: true },
-        { label: "QDecomp + InterCol", value: 75.17 },
-        { label: "QDecomp", value: 73.67 },
-        { label: "Standard prompting", value: 73.67 },
-        { label: "Chain-of-thought", value: 40.17 },
+        { label: "QDecomp", value: 77.76 },
+        { label: "SCoT", value: 77.47, highlight: true },
+        { label: "QDecomp + InterCol", value: 77.47 },
+        { label: "Standard prompting", value: 76.11 },
+        { label: "Chain-of-thought", value: 73.89 },
       ],
       seriesCite: ["sqResults"],
     },
     keyFacts: [
-      { text: "84.33% execution accuracy against 75.17% for the best baseline (Gemini 2.5 Pro, 600 questions)", cite: ["sqResults"] },
-      { text: "70.20% against 69.60% with GPT-4o-mini (500 questions)", cite: ["sqGpt"] },
-      { text: "Every final SCoT query executed without error", cite: ["sqStages"] },
+      { text: "Five prompting methods compared on four LLMs over all 1,034 Spider dev questions", cite: ["sqResults"] },
+      { text: "SCoT came level with the best simpler method on Gemini 2.5 Flash and trailed it on the other three models", cite: ["sqResults"] },
+      { text: "Some few-shot examples use databases from the test set, so a clean rerun is still needed", cite: ["sqPrompts"] },
     ],
     caseStudy: {
       constraints: [
         "Prompting only — no fine-tuning — so the method transfers across LLM providers.",
-        "Comparisons must be fair: same questions, same schema formatting, no leakage between few-shot examples and test databases.",
+        "Comparisons must be fair: every method answers the same questions with the same schema formatting.",
         "Evaluation by execution accuracy, not string match.",
       ],
       team:
         "Two-person undergraduate thesis, supervised by Fazle Rabbi Rakib (Lecturer, IICT, SUST). I maintain the public research codebase.",
       contributions: [
         { text: "A unified LLM client for OpenRouter, Gemini and OpenAI with retry and response caching.", cite: ["sqLlm"] },
-        { text: "Database-level data splitting and automated leakage tests, so few-shot examples never come from a test database.", cite: ["sqSplit", "sqLeakage"] },
+        { text: "Data preparation for the full Spider dev set, with automated integrity checks for duplicates, missing fields and missing databases.", cite: ["sqSplit", "sqLeakage"] },
         { text: "Runners for five methods — SCoT, standard prompting, chain-of-thought, question decomposition, and decomposition with inter-column reasoning.", cite: ["sqRunner"] },
         { text: "An execution-accuracy evaluator and ablation scripts.", cite: ["sqEval", "sqAblation"] },
         { text: "Error analysis of failures, grouped into a semantic-mismatch taxonomy (for example, multi-table joins and nested subqueries)." },
@@ -272,8 +272,8 @@ export const featuredProjects = [
       decisions: [
         {
           title: "Structure the reasoning, not just lengthen it",
-          body: "A plan with named fields can be validated against the schema before any SQL exists. Free-form reasoning can't be checked that way — which is why plain chain-of-thought scored lowest in our runs.",
-          cite: ["sqResults"],
+          body: "A plan with named fields can be validated against the schema before any SQL exists. Free-form reasoning can't be checked that way.",
+          cite: ["sqStages"],
         },
         {
           title: "Several candidates plus execution feedback",
@@ -281,16 +281,21 @@ export const featuredProjects = [
           cite: ["sqStages"],
         },
         {
-          title: "Leakage tests as part of the pipeline",
-          body: "Splitting by database and testing for overlap makes the comparison between methods trustworthy — that matters more than any single accuracy number.",
-          cite: ["sqLeakage"],
+          title: "Rerun on the full dev set",
+          body: "The thesis used samples of 600 and 500 questions. Running all 1,034 questions on four models gave a different picture from the thesis samples, so the full comparison is the one reported first here.",
+          cite: ["sqResults"],
         },
       ],
       challenges: [
         {
           title: "Cost versus accuracy",
-          body: "Multiple candidates and validation stages raise the number of calls per question. Ablation scripts measure what each stage contributes so the expensive ones can be justified or cut.",
-          cite: ["sqAblation"],
+          body: "Multiple candidates and validation stages raise the number of calls per question. In the GPT-4o-mini ablation, the version with every extra stage removed scored 69.25% against 65.96% for the full pipeline, so the added stages did not pay for themselves on that model.",
+          cite: ["sqAblationReport"],
+        },
+        {
+          title: "Few-shot examples from test databases",
+          body: "The thesis prompts used databases that are also in the Spider dev set. Replacement examples were added in August 2026, but three of their databases (employee_hire_evaluation, car_1 and world_1) are in the dev set too, and the decomposition prompts use another. The integrity checks do not test for this.",
+          cite: ["sqPrompts", "sqLeakage"],
         },
         {
           title: "Execution accuracy has blind spots",
@@ -299,17 +304,18 @@ export const featuredProjects = [
       ],
       results: [
         {
-          label: "Gemini 2.5 Pro (600 questions)",
-          value: "SCoT 84.33%; QDecomp+InterCol 75.17%; QDecomp 73.67%; Standard 73.67%; Chain-of-thought 40.17%",
+          label: "Gemini 2.5 Flash (all 1,034 questions)",
+          value: "QDecomp 77.76%; SCoT 77.47%; QDecomp+InterCol 77.47%; Standard 76.11%; Chain-of-thought 73.89%",
           cite: ["sqResults"],
         },
-        { label: "GPT-4o-mini (500 questions)", value: "SCoT 70.20% against 69.60% for the best baseline", cite: ["sqGpt"] },
-        { label: "Reliability", value: "Every final SCoT output executed without error", cite: ["sqStages"] },
+        { label: "Claude Haiku 4.5, Llama 3.3 70B and GPT-4o-mini (all 1,034 questions)", value: "SCoT trailed the best simpler method on each model, by at least 5 points", cite: ["sqResults", "sqAblationReport"] },
+        { label: "Choosing between candidates", value: "With Gemini 2.5 Flash, a correct query was among the candidates for 84.14% of questions, but SCoT picked one for 77.47%", cite: ["sqDiagnostics"] },
+        { label: "Original thesis samples", value: "SCoT 84.33% against 75.17% (Gemini 2.5 Pro, 600 questions) and 70.20% against 69.60% (GPT-4o-mini, 500 questions). The prompts included test-set databases, so these are not reliable evidence of a gain", cite: ["sqThesis", "sqGpt"] },
       ],
       limitations:
-        "The gain is large with a strong model and small with GPT-4o-mini, so SCoT needs a reasonably capable model. Results are on samples of the Spider dev set, not the full set or a hidden test set.",
-      limitationsCite: ["sqGpt"],
-      next: ["Evaluate on the full Spider dev set and on BIRD.", "Add interactive clarification for ambiguous questions."],
+        "SCoT has not shown a consistent gain over simpler prompting. All results so far, including the full runs, used some few-shot examples from databases in the Spider dev set, so every few-shot method needs a rerun with clean examples before drawing firm conclusions.",
+      limitationsCite: ["sqResults", "sqPrompts"],
+      next: ["Replace the overlapping few-shot examples, add a check that catches them, and rerun.", "Evaluate on BIRD.", "Add interactive clarification for ambiguous questions."],
     },
   },
   {
