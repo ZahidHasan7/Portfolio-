@@ -639,7 +639,7 @@ const About = () => (
       <p className="text-gray-300 leading-relaxed text-xl">
         On the research side, my undergraduate thesis explores LLM-based
         Text-to-SQL generation using a Structured Chain-of-Thought (SCoT)
-        prompting approach, achieving 84.33% accuracy on the Spider benchmark —
+        prompting approach, compared with four other prompting methods on Spider —
         one of the most competitive NL-to-SQL evaluation datasets.
       </p>
       <p className="text-gray-300 leading-relaxed text-xl">
@@ -659,7 +659,7 @@ const educationData = [
     duration: "March 2022 – Present",
     details: [
       "Undergraduate thesis: LLM-Based Text-to-SQL Generation using Structured Chain-of-Thought (SCoT) Prompting",
-      "84.33% accuracy on the Spider benchmark",
+      "Compared five prompting methods on the Spider benchmark",
       "Supervisor: Fazle Rabbi Rakib, SUST",
     ],
   },

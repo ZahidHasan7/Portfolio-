@@ -40,7 +40,7 @@ export const profile = {
     "I am a software engineer turned NeuroAI researcher who builds the tests that tell us whether a neural decoder can be trusted.",
   about: [
     "My work combines ML evaluation, research software engineering and speech/LLM expertise to detect leakage and shortcut learning in EEG/MEG decoding, and to develop calibrated, abstaining decoders whose confidence holds for new people, new sessions and new populations, using only open data and reproducible, tested code.",
-    "I ask the same question of language models: a Best Paper at LURS 2026 on unlearning and hallucination, the BanLegit-Cite legal-citation benchmark, and a thesis on Text-to-SQL with built-in leakage tests. I am applying to research-focused Master's and PhD programs in NeuroAI, NLP and machine learning.",
+    "I ask the same question of language models: a Best Paper at LURS 2026 on unlearning and hallucination, the BanLegit-Cite legal-citation benchmark, and a thesis on structured reasoning for Text-to-SQL. I am applying to research-focused Master's and PhD programs in NeuroAI, NLP and machine learning.",
   ],
   facts: [
     { label: "Focus", value: "Reliable AI: neural decoding, machine unlearning and NLP" },
@@ -52,7 +52,7 @@ export const profile = {
 
 /** Numbers shown on the home page. Each one is stated, with its scope, in the verified content. */
 export const highlights = [
-  { value: "84.33%", label: "SCoT execution accuracy", scope: "vs 75.17% best baseline · Gemini 2.5 Pro · 600 Spider dev questions", href: "/projects/scot-text-to-sql/" },
+  { value: "20", label: "Text-to-SQL runs compared", scope: "five prompting methods on four LLMs, over all 1,034 Spider dev questions", href: "/projects/scot-text-to-sql/" },
   { value: "57", label: "papers systematically reviewed", scope: "to formalise the unlearning–hallucination interaction", href: "/publications/#unlearning-hallucination" },
   { value: "150", label: "gold tasks in BanLegit-Cite", scope: "74 genuine and 76 fabricated legal citations", href: "/publications/#banlegit-cite" },
   { value: "5", label: "pipeline stages benchmarked", scope: "WER/CER for code-mixed Bangla–English ASR", href: "/projects/banglish-speech/" },
@@ -71,7 +71,7 @@ export const interests = [
     related: ["scot"],
     evidence: [
       { label: "EEG Decoder Benchmark", href: "/projects/eeg-decoder-benchmark/" },
-      { label: "Leakage tests in SCoT", href: "/projects/scot-text-to-sql/" },
+      { label: "Prompt leakage found in SCoT", href: "/projects/scot-text-to-sql/" },
     ],
   },
   {
@@ -93,7 +93,7 @@ export const interests = [
     id: "ml-evaluation",
     title: "Reliable machine learning evaluation",
     summary:
-      "A benchmark score is only as good as the split, the metric and the statistics behind it. For Text-to-SQL, speech and EEG, I have built evaluation harnesses that compare methods on equal terms.",
+      "A benchmark score is only as good as the split, the metric and the statistics behind it. For Text-to-SQL, speech and EEG, I have built evaluation harnesses that compare methods on the same inputs.",
     questions: [
       "How can leakage checks become a routine part of an ML pipeline and not an afterthought?",
       "What can honestly be concluded when a benchmark has few independent participants or samples?",
@@ -153,9 +153,9 @@ export const interests = [
     id: "reasoning",
     title: "Structured, checkable reasoning",
     summary:
-      "In my thesis, free-form chain-of-thought scored lowest on Text-to-SQL, while a structured plan that could be validated against the schema scored highest. I am interested in reasoning formats a program can verify.",
+      "In my thesis, the model writes a structured plan that can be checked against the schema before any SQL exists. On the full benchmark it did not consistently beat simpler prompting. I am interested in reasoning formats a program can verify.",
     questions: [
-      "Which parts of a structured plan carry the gain, and does it survive on harder benchmarks such as BIRD?",
+      "Which parts of a structured plan help, which ones hurt, and does that hold on harder benchmarks such as BIRD?",
       "Execution accuracy accepts wrong queries that return the right rows. What would a better metric look like?",
     ],
     related: ["scot"],
@@ -246,8 +246,8 @@ export const researchExperience = [
     detail: "Supervisor: Fazle Rabbi Rakib, Lecturer, IICT",
     points: [
       "Developed SCoT, a seven-stage pipeline in which the model writes a structured query plan, checks it against the schema, generates several SQL candidates, and ranks them by execution.",
-      "84.33% execution accuracy against 75.17% for the best baseline (Gemini 2.5 Pro, 600 Spider dev questions); 70.20% against 69.60% with GPT-4o-mini (500 questions).",
-      "Compared five prompting methods under database-level splits with automated leakage tests, and grouped failures into a semantic-mismatch taxonomy.",
+      "Compared five prompting methods on four LLMs over all 1,034 Spider dev questions (after the thesis): SCoT came level with the best simpler method on Gemini 2.5 Flash and trailed it on the other three.",
+      "Grouped failures into a semantic-mismatch taxonomy, and found that some few-shot examples overlap the test databases, so a clean rerun is needed.",
     ],
     links: [
       { label: "Case study", href: "/projects/scot-text-to-sql/" },
