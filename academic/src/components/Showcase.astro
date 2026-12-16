@@ -1,0 +1,54 @@
+---
+import { SHOWCASE } from "../data/enums.js";
+interface Props { p: any }
+const { p } = Astro.props;
+const s = p.showcase;
+const max = s.series ? Math.max(...s.series.map((x: any) => x.value)) : 1;
+---
+{s.type === SHOWCASE.SCREENSHOT && p.image && (
+  <figure class="showcase">
+    <img class="shot" src={p.image.srcSmall} srcset={`${p.image.srcSmall} 800w, ${p.image.src} 1600w`} sizes="(max-width: 860px) 100vw, 60vw" width={p.image.width} height={p.image.height} alt={p.image.alt} loading="lazy" decoding="async" />
+    <figcaption>The deployed RoadGuardian AI landing page.</figcaption>
+  </figure>
+)}
+{s.type === SHOWCASE.RESULTS && (
+  <figure class="showcase">
+    <ul class="bars" role="list">
+      {s.series.map((x: any) => (
+        <li class={x.highlight ? "hl" : ""}>
+          <span>{x.label}</span>
+          <span class="track" aria-hidden="true"><span class="fill" style={`width:${(x.value / max) * 100}%`}></span></span>
+          <span class="v">{x.value.toFixed(2)}%</span>
+        </li>
+      ))}
+    </ul>
+    <figcaption>{s.caption}.</figcaption>
+  </figure>
+)}
+{s.type === SHOWCASE.CITATIONS && (
+  <figure class="showcase">
+    <ul class="badge-grid">
+      {s.badges.map((b: any) => <li><strong>{b.label}</strong><span>{b.detail}</span></li>)}
+    </ul>
+    <figcaption>Each source in an answer receives one of these labels after generation.</figcaption>
+  </figure>
+)}
+{s.type === SHOWCASE.PROTOCOLS && (
+  <figure class="showcase">
+    <ul class="badge-grid">
+      {s.protocols.map((b: any) => <li><strong>{b.label}</strong><span>{b.detail}</span></li>)}
+    </ul>
+    <figcaption>{s.caption}.</figcaption>
+  </figure>
+)}
+{s.type === SHOWCASE.BEFORE_AFTER && (
+  <figure class="showcase">
+    <table class="ba-table">
+      <thead><tr><th scope="col">Rule</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+      <tbody>
+        {s.examples.map((e: any) => <tr><td>{e.rule}<br /><span class="label">{e.stage}</span></td><td lang={/[ঀ-৿]/.test(e.before) ? "bn" : "en"}>{e.before}</td><td lang={/[ঀ-৿]/.test(e.after) ? "bn" : "en"}>{e.after}</td></tr>)}
+      </tbody>
+    </table>
+    <figcaption>Normalisation examples quoted from the repository README.</figcaption>
+  </figure>
+)}

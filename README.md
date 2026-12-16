@@ -15,7 +15,7 @@ One repository, three independently deployed portfolio sites. Each lives in its 
 |---|---|---|---|---|
 | Industry | `my-portfolio` | `npm install && npm run build` (from its `netlify.toml`) | `dist` | `main` |
 | AI engineer | Repository root | `npm --prefix ai-engineer ci && npm --prefix ai-engineer run build` | `ai-engineer/dist` | `three-sites` |
-| Academic | `academic` | `npm run build` (from its `netlify.toml`; no dependencies) | `dist` | `main` |
+| Academic | `academic` | `npm ci && PUBLIC_SITE_URL=$URL npm run build` (from its `netlify.toml`; Node 24) | `dist` | `main` |
 
 Leave **package directory** empty for all three. `zahidhasan7` uses the root `netlify.toml` to build and publish the
 AI engineer portfolio. Sites with a configured base directory use the `netlify.toml` in that directory, with

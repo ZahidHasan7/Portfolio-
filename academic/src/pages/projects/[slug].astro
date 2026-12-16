@@ -1,0 +1,135 @@
+---
+import Base from "../../layouts/Base.astro";
+import Showcase from "../../components/Showcase.astro";
+import { featuredProjects } from "../../data/featuredProjects.js";
+import { evidence } from "../../data/evidence.js";
+import { LINK_LABEL } from "../../data/enums.js";
+import { SITE } from "../../data/academic.js";
+
+export function getStaticPaths() {
+  return featuredProjects.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }));
+}
+const { p, i } = Astro.props as any;
+const cs = p.caseStudy;
+
+// Number evidence in order of first use on this page.
+const order: string[] = [];
+const num = (keys: string[] = []) => keys.filter((k) => evidence[k]).map((k) => { if (!order.includes(k)) order.push(k); return { n: order.indexOf(k) + 1, k }; });
+// Pre-walk content in page order so numbering is stable.
+cs.contributions.forEach((c: any) => num(c.cite));
+cs.architecture.forEach((c: any) => num(c.cite));
+cs.decisions.forEach((c: any) => num(c.cite));
+cs.challenges.forEach((c: any) => num(c.cite));
+cs.results.forEach((c: any) => num(c.cite));
+num(cs.limitationsCite);
+const prev = featuredProjects[(i - 1 + featuredProjects.length) % featuredProjects.length];
+const next = featuredProjects[(i + 1) % featuredProjects.length];
+const toc = [
+  ["overview", "Overview"], ["contributions", "My contribution"], ["architecture", "How it works"],
+  ["decisions", "Design decisions"], ["challenges", "Challenges"], ["results", "Results"],
+  ["limitations", "Limitations & next steps"], ["references", "Evidence"],
+];
+const jsonLd = { "@context": "https://schema.org", "@type": "CreativeWork", name: p.title, description: p.oneLiner, author: { "@type": "Person", name: SITE.name, url: SITE.url }, url: `${SITE.url}/projects/${p.slug}/` };
+---
+<Base title={`${p.title} — case study`} description={`${p.oneLiner}. ${p.summary}`.slice(0, 300)} jsonLd={jsonLd} ogType="article">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> / <a href="/projects/">Projects</a> / {p.title}</p>
+      <div class="cs-hero">
+        <div>
+          <p class="eyebrow">Case study · {p.period}</p>
+          <h1>{p.title}</h1>
+          <p class="lede">{p.oneLiner}.</p>
+        </div>
+        <aside class="cs-meta" aria-label="Project details">
+          <dl>
+            <div><dt>Role</dt><dd>{p.role}</dd></div>
+            <div><dt>Team</dt><dd>{cs.team}</dd></div>
+            <div><dt>Stack</dt><dd><ul class="chips">{p.stack.map((s: string) => <li class="chip">{s}</li>)}</ul></dd></div>
+            <div><dt>Links</dt><dd class="inline-links">{p.links.map((l: any) => <a href={l.href} rel="noopener" target="_blank">{LINK_LABEL[l.type]} ↗<span class="sr-only"> (opens in a new tab)</span></a>)}</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap cs-body" style="padding-block:3rem">
+    <nav class="toc" aria-label="On this page">
+      <p class="label" style="margin-bottom:.6rem">On this page</p>
+      <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+    </nav>
+    <article>
+      <section class="cs-section" id="overview" aria-labelledby="overview-t">
+        <h2 id="overview-t">Overview</h2>
+        <div class="callout" style="margin-bottom:1.25rem"><p><strong>Problem.</strong> {p.problem}</p></div>
+        <p>{p.summary}</p>
+        <h3 class="label" style="margin:1.25rem 0 .5rem">Constraints</h3>
+        <ul class="bullets">{cs.constraints.map((c: string) => <li>{c}</li>)}</ul>
+        <div style="margin-top:1.5rem"><Showcase p={p} /></div>
+      </section>
+
+      <section class="cs-section" id="contributions" aria-labelledby="contrib-t">
+        <h2 id="contrib-t">My contribution</h2>
+        <ul class="bullets">{cs.contributions.map((c: any) => <li>{c.text}{num(c.cite).map(({ n, k }) => <sup class="cite"><a href={`#ref-${k}`} aria-label={`Evidence ${n}`}>[{n}]</a></sup>)}</li>)}</ul>
+      </section>
+
+      <section class="cs-section" id="architecture" aria-labelledby="arch-t">
+        <h2 id="arch-t">How it works</h2>
+        <ol class="pipeline">
+          {cs.architecture.map((s: any) => (
+            <li><div><strong>{s.label}</strong>{s.detail}{num(s.cite).map(({ n, k }) => <sup class="cite"><a href={`#ref-${k}`} aria-label={`Evidence ${n}`}>[{n}]</a></sup>)}
+              {s.branches && <ul class="branches">{s.branches.map((b: string) => <li class="chip">{b}</li>)}</ul>}</div></li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="cs-section" id="decisions" aria-labelledby="dec-t">
+        <h2 id="dec-t">Design decisions</h2>
+        <ul class="decisions">{cs.decisions.map((d: any) => <li><h3>{d.title}</h3><p>{d.body}{num(d.cite).map(({ n, k }) => <sup class="cite"><a href={`#ref-${k}`} aria-label={`Evidence ${n}`}>[{n}]</a></sup>)}</p></li>)}</ul>
+      </section>
+
+      <section class="cs-section" id="challenges" aria-labelledby="ch-t">
+        <h2 id="ch-t">Challenges</h2>
+        <ul class="decisions">{cs.challenges.map((d: any) => <li><h3>{d.title}</h3><p>{d.body}{num(d.cite).map(({ n, k }) => <sup class="cite"><a href={`#ref-${k}`} aria-label={`Evidence ${n}`}>[{n}]</a></sup>)}</p></li>)}</ul>
+      </section>
+
+      <section class="cs-section" id="results" aria-labelledby="res-t">
+        <h2 id="res-t">Results</h2>
+        <dl class="results">{cs.results.map((r: any) => <div><dt>{r.label}</dt><dd>{r.value}{num(r.cite).map(({ n, k }) => <sup class="cite"><a href={`#ref-${k}`} aria-label={`Evidence ${n}`}>[{n}]</a></sup>)}</dd></div>)}</dl>
+      </section>
+
+      <section class="cs-section" id="limitations" aria-labelledby="lim-t">
+        <h2 id="lim-t">Limitations &amp; next steps</h2>
+        <div class="callout"><p>{cs.limitations}{num(cs.limitationsCite).map(({ n, k }) => <sup class="cite"><a href={`#ref-${k}`} aria-label={`Evidence ${n}`}>[{n}]</a></sup>)}</p></div>
+        <h3 class="label" style="margin:1.25rem 0 .5rem">Next</h3>
+        <ul class="bullets">{cs.next.map((n: string) => <li>{n}</li>)}</ul>
+      </section>
+
+      <section class="cs-section" id="references" aria-labelledby="ref-t">
+        <h2 id="ref-t">Evidence</h2>
+        <p style="font-size:.92rem;color:var(--muted)">Links point to files in the public repository, pinned to a specific commit.</p>
+        <ol class="references">
+          {order.map((k, idx) => <li id={`ref-${k}`}><span class="n">[{idx + 1}]</span><a href={evidence[k].href} rel="noopener" target="_blank">{evidence[k].label}<span class="sr-only"> (opens in a new tab)</span></a></li>)}
+        </ol>
+      </section>
+
+      <nav class="inline-links" aria-label="More case studies" style="justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--rule)">
+        <a href={`/projects/${prev.slug}/`}>← {prev.title}</a>
+        <a href={`/projects/${next.slug}/`}>{next.title} →</a>
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  const map = new Map(links.map((a) => [a.getAttribute("href")!.slice(1), a]));
+  if ("IntersectionObserver" in window && links.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { links.forEach((l) => l.classList.remove("active")); map.get(e.target.id)?.classList.add("active"); }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+</script>

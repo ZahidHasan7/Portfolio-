@@ -1,0 +1,133 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Authors from "../components/Authors.astro";
+import { SITE, education, researchExperience, publications, awards, certifications, problemSolving, service, researchSkills, referees } from "../data/academic.js";
+import { skillGroups } from "../data/skills.js";
+import { testimonials } from "../data/testimonials.js";
+---
+<Base title="Curriculum vitae" description="Curriculum vitae of M. M. Zahid Hasan: education at SUST, research experience, publications, awards, skills and references.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="crumbs no-print"><a href="/">Home</a> / CV</p>
+      <p class="eyebrow">Curriculum vitae</p>
+      <h1>{SITE.name}</h1>
+      <p class="lede">B.Sc. (Eng.) Software Engineering, SUST · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={SITE.links[0].href}>github.com/ZahidHasan7</a></p>
+      <div class="hero-actions no-print">
+        <a class="btn btn-primary" href={SITE.cvPath} download={SITE.cvFilename}><Icon name="download" /> Download PDF</a>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print this page</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" style="padding-block:1rem 3rem">
+    <section class="cv-section" id="education" aria-labelledby="edu-t">
+      <h2 id="edu-t">Education</h2>
+      <div class="cv-entry">
+        <div class="cv-entry-head"><h3>{education.degree}</h3><span class="when">{education.period}</span></div>
+        <p class="where">{education.institution}, {education.location}</p>
+        <dl class="kv" style="margin-top:.8rem">
+          <dt>Grade</dt><dd>{education.grade}</dd>
+          <dt>Thesis</dt><dd><a href="/projects/scot-text-to-sql/">{education.thesis}</a></dd>
+          <dt>Coursework</dt><dd>{education.coursework.join(", ")}</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cv-section" id="experience" aria-labelledby="exp-t">
+      <h2 id="exp-t">Research &amp; work experience</h2>
+      <div>
+        {researchExperience.map((e) => (
+          <article class="cv-entry">
+            <div class="cv-entry-head"><h3>{e.role}</h3><span class="when">{e.period}</span></div>
+            <p class="where">{e.place}, {e.location}</p>
+            <p class="detail">{e.detail}</p>
+            <ul class="bullets">{e.points.map((pt) => <li>{pt}</li>)}</ul>
+            <div class="inline-links no-print">{e.links.map((l) => <a href={l.href}>{l.label} →</a>)}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv-section" id="publications" aria-labelledby="pub-t">
+      <h2 id="pub-t">Publications</h2>
+      <ol class="plain-list" style="display:grid;gap:1.1rem">
+        {publications.map((p) => (
+          <li>
+            <a href={`/publications/#${p.id}`} style="font-weight:500;color:var(--ink);text-decoration:none">{p.title}</a>
+            <Authors authors={p.authors} />
+            <span style="color:var(--muted);font-size:.93rem"><em>{p.venue}</em>, {p.year} · {p.status}{p.award ? ` · ${p.award}` : ""}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-section" id="awards" aria-labelledby="aw-t">
+      <h2 id="aw-t">Awards &amp; competitions</h2>
+      <ul class="award-list">
+        {awards.map((a) => (
+          <li class={a.featured ? "featured" : ""}>
+            <span class="yr">{a.year || "—"}</span>
+            <span><span class="t">{a.title}</span><span class="e">{a.event}</span></span>
+            {a.href ? <a href={a.href} rel="noopener" target="_blank" class="no-print">Certificate ↗<span class="sr-only"> for {a.event} (opens in a new tab)</span></a> : <span></span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cv-section" id="certifications" aria-labelledby="cert-t">
+      <h2 id="cert-t">Certificates &amp; practice</h2>
+      <div>
+        <ul class="award-list">
+          {certifications.map((c) => <li><span class="yr"></span><span><span class="t">{c.title}</span><span class="e">{c.issuer}</span></span><a href={c.href} rel="noopener" target="_blank" class="no-print">View ↗<span class="sr-only"> {c.title} certificate (opens in a new tab)</span></a></li>)}
+        </ul>
+        <p style="margin-top:1rem;color:var(--ink-2)">{problemSolving}</p>
+      </div>
+    </section>
+
+    <section class="cv-section" id="skills" aria-labelledby="sk-t">
+      <h2 id="sk-t">Skills</h2>
+      <div>
+        <dl class="kv" style="margin-bottom:2rem">
+          {researchSkills.map((s) => <Fragment><dt>{s.label}</dt><dd>{s.value}</dd></Fragment>)}
+        </dl>
+        <div class="skill-groups no-print">
+          {skillGroups.map((g) => (
+            <div>
+              <h3>{g.title}</h3>
+              <p class="used">Used in: {g.usedIn}</p>
+              <ul class="chips">{g.items.map((it) => <li class="chip">{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section" id="service" aria-labelledby="sv-t">
+      <h2 id="sv-t">Service &amp; activities</h2>
+      <ul class="award-list">
+        {service.map((s) => <li><span class="yr"></span><span><span class="t">{s.role}</span><span class="e">{s.place}</span></span><span></span></li>)}
+      </ul>
+    </section>
+
+    <section class="cv-section no-print" id="testimonials" aria-labelledby="ts-t">
+      <h2 id="ts-t">From teammates</h2>
+      <div class="quotes">
+        {testimonials.map((t) => (
+          <figure class="quote">
+            <blockquote>“{t.quote}”</blockquote>
+            <figcaption><img src={t.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /><div>{t.name}<span>{t.relation}</span></div></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="cv-section" id="references" aria-labelledby="rf-t">
+      <h2 id="rf-t">References</h2>
+      <div>
+        {referees.map((r) => <div class="cv-entry"><h3>{r.name}</h3><p class="where">{r.title}</p><p class="detail" style="margin:0">{r.relation}</p></div>)}
+        <p style="color:var(--muted);font-size:.92rem;margin-top:1rem">Contact details available on request.</p>
+      </div>
+    </section>
+  </div>
+</Base>

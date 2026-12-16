@@ -1,38 +1,49 @@
-# Academic portfolio (Master's / PhD applications)
+# M. M. Zahid Hasan — academic & research portfolio
 
-A one-page academic site for supervisors and scholarship committees: research interests with open questions,
-publications, research experience, education, awards, and references. It has its own "manuscript" design and shares
-no code with the other two sites.
+A static, multi-page academic site built with [Astro](https://astro.build). There is no framework runtime on the client. The only JavaScript is a small script for the theme toggle, the mobile menu, copy-to-clipboard and the case-study table of contents.
 
-- Static HTML with **no npm dependencies** and no client-side JavaScript. Node 20+ is the only requirement.
-- Light or dark follows the visitor's system setting. Printing the page gives a clean CV.
+## Pages
 
-## Layout
-
-| Path | What it is |
+| Path | Content |
 | --- | --- |
-| `src/content.mjs` | All text, links and lists. Edit this to update the site. |
-| `src/render.mjs` | Turns the content into HTML; every string is escaped. |
-| `src/styles.css` | The whole design. |
-| `scripts/build.mjs` | Writes `dist/` (index, 404, robots.txt, sitemap.xml, styles, `public/` files). |
-| `public/` | Copied as-is: favicon, and `cv.pdf` if you add one. |
-| `test/site.test.mjs` | `node --test` checks: escaping, links, ids, metadata, no phone number. |
+| `/` | Profile, research highlights, interests, publications, featured projects, timeline, contact |
+| `/research/` | Research statement: eight themes with open questions, research experience, methods |
+| `/publications/` | Publications and manuscripts with status, award, role and a copy-citation button |
+| `/projects/` | Five case studies plus other projects |
+| `/projects/<slug>/` | Case study: problem, contribution, pipeline, decisions, results, limitations and numbered evidence links pinned to commits |
+| `/cv/` | Web CV that prints cleanly; links the PDF |
+| `/404` | Not-found page |
+
+## Editing content
+
+All content lives in `src/data/`:
+
+- `academic.js`: profile, interests, publications, experience, education, awards, certificates, service, skills, references, timeline
+- `featuredProjects.js`, `projects.js`, `evidence.js`, `skills.js`, `testimonials.js`: ported from `ai-engineer/src/content` in the Portfolio- repository, plus the EEG Decoder Benchmark
+
+To add a paper, add an entry to `publications` in `academic.js` and use one of the values in `STATUS`. To replace the CV, overwrite `public/resume.pdf`.
 
 ## Commands
 
 ```bash
-npm test          # run the checks
-npm run build     # build into dist/
-npm run preview   # build and serve on http://localhost:4180
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # outputs dist/
+npm run preview   # serve the build
 ```
 
-## Common updates
+Needs Node 22.23.4 or later (Astro 7). Set `PUBLIC_SITE_URL` at build time so the canonical URLs, the sitemap and the Open Graph tags use the real domain. Netlify does this through `netlify.toml`.
 
-- **Add a paper or change a status:** edit `publications` in `src/content.mjs`. Statuses come from `STATUS`.
-- **Add the CV:** put the PDF at `public/cv.pdf`. The header shows a "CV (PDF)" link only when that file exists.
-- **Change the address:** update `SITE_URL` in `src/content.mjs` (it is used for the canonical URL and sitemap).
+## Deploying to Netlify
 
-## Netlify
+This site lives in `academic/` in the `Portfolio-` repository and has its own Netlify site. Use these settings:
 
-Base directory `academic`, build command `npm run build`, publish directory `dist`, production branch `main`.
-The settings are also in `netlify.toml`.
+| Setting | Value |
+| --- | --- |
+| Base directory | `academic` |
+| Package directory | *(empty)* |
+| Build command | `npm ci && PUBLIC_SITE_URL=$URL npm run build` (from `netlify.toml`) |
+| Publish directory | `dist` |
+| Production branch | `main` |
+
+`vercel.json` holds equivalent settings in case the site is ever hosted on Vercel.

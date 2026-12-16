@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Publication from "../components/Publication.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ContactCard from "../components/ContactCard.astro";
+import { SITE, profile, highlights, interests, publications, timeline } from "../data/academic.js";
+import { featuredProjects } from "../data/featuredProjects.js";
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{profile.eyebrow}</p>
+        <h1 id="hero-title">{SITE.name}</h1>
+        <p class="tagline">{profile.tagline}</p>
+        <p class="lede">{profile.lede}</p>
+        {profile.about.map((p) => <p class="about">{p}</p>)}
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/publications/">Read the publications <Icon name="arrow" /></a>
+          <a class="btn btn-secondary" href={SITE.cvPath} download={SITE.cvFilename}><Icon name="download" /> CV (PDF)</a>
+          <a class="btn btn-secondary" href={`mailto:${SITE.email}`}><Icon name="mail" /> Email</a>
+        </div>
+        <div class="hero-meta">
+          {SITE.links.map((l) => <a href={l.href} rel="me noopener" target="_blank"><Icon name={l.icon} /> {l.label}<span class="sr-only"> (opens in a new tab)</span></a>)}
+          <span style="display:inline-flex;gap:.4rem;align-items:center"><Icon name="pin" /> {SITE.location}</span>
+        </div>
+      </div>
+      <aside class="portrait-card" aria-label="At a glance">
+        <img src="/images/profile-640.webp" width="640" height="533" alt={`Portrait of ${SITE.name}`} fetchpriority="high" decoding="async" />
+        <ul class="facts">
+          {profile.facts.map((f) => <li><span class="label">{f.label}</span><span>{f.value}</span></li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Research highlights" style="padding-bottom: clamp(2.5rem,5vw,4rem)">
+    <div class="highlights">
+      {highlights.map((h) => (
+        <a class="highlight" href={h.href}>
+          <span class="value">{h.value}</span>
+          <span class="what">{h.label}</span>
+          <span class="scope">{h.scope}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Research interests</p>
+          <h2 id="research-title">When can a model be trusted?</h2>
+          <p>Each area links to the work behind it, with open questions I'd like to pursue in graduate research.</p>
+        </div>
+        <a class="btn btn-ghost" href="/research/">Research statement →</a>
+      </div>
+      <div class="interests">
+        {interests.map((it) => (
+          <article class="interest reveal" id={it.id}>
+            <h3>{it.title}</h3>
+            <p>{it.summary}</p>
+            <ul class="questions" aria-label="Open questions">
+              {it.questions.map((q) => <li>{q}</li>)}
+            </ul>
+            <div class="evidence">
+              {it.evidence.map((e) => <a href={e.href} {...(e.href.startsWith("http") ? { rel: "noopener", target: "_blank" } : {})}>{e.label}</a>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publications" aria-labelledby="pubs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Publications &amp; manuscripts</p>
+          <h2 id="pubs-title">Papers</h2>
+          <p>A presented paper with a Best Paper Award, a journal submission and a thesis manuscript. Each entry shows its current status.</p>
+        </div>
+        <a class="btn btn-ghost" href="/publications/">All publications →</a>
+      </div>
+      <ol class="pubs">
+        {publications.map((p) => <Publication pub={p} />)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Research projects</p>
+          <h2 id="projects-title">Selected work, with evidence</h2>
+          <p>Each case study links its claims to the exact file and line in the source repository, pinned to a commit.</p>
+        </div>
+        <a class="btn btn-ghost" href="/projects/">All projects →</a>
+      </div>
+      <div class="project-grid">
+        {featuredProjects.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Timeline</p>
+        <h2 id="news-title">Recent milestones</h2>
+        <p style="color:var(--muted);margin-top:.6rem">Research, recognition and study, newest first. Full details are in the <a href="/cv/">CV</a>.</p>
+      </div>
+      <ol class="timeline">
+        {timeline.map((t) => <li><time>{t.date}</time><a href={t.href}>{t.text}</a></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <ContactCard />
+</Base>
