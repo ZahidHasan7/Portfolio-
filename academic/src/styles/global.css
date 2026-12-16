@@ -344,13 +344,6 @@ main { display: block; }
 .skill-groups .used { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
 @media (max-width: 700px) { .skill-groups { grid-template-columns: 1fr; } }
 
-.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.quote { margin: 0; padding: 1.4rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
-.quote blockquote { margin: 0 0 1rem; font: italic 400 1.08rem/1.5 var(--serif); color: var(--ink); }
-.quote figcaption { display: flex; gap: 0.75rem; align-items: center; font-size: 0.9rem; }
-.quote img { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; }
-.quote figcaption span { display: block; color: var(--muted); font-size: 0.82rem; }
-@media (max-width: 700px) { .quotes { grid-template-columns: 1fr; } }
 
 /* ---------- Case study ---------- */
 .cs-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: start; }

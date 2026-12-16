@@ -296,7 +296,7 @@ export const awards = [
   { title: "Best Paper Award, ML & AI category", event: "LURS 3rd Student Research Conference", year: "2026", featured: true },
   { title: "Finalist, invited to the final round in Uzbekistan", event: "International AI in Healthcare Hackathon", year: "2026", href: "https://drive.google.com/file/d/1XsB32HCFXX_ZkUqSHuv4MWz520XyRegj/view", featured: true },
   { title: "Hackathon finalist", event: "Infinity AI BuildFest", year: "2026", href: "https://drive.google.com/file/d/1w6eYjIYzAJpOo5a9w1LDFqL7VTkBZi2M/view", featured: true },
-  { title: "3-Minute Thesis presenter", event: "SciBlitz 2.0, IEEE CUET Student Branch", year: "2026" },
+  { title: "3-Minute Thesis presenter", event: "SciBlitz 2.0, IEEE CUET Student Branch", year: "2026", href: "https://drive.google.com/file/d/1ecsbv9JLvD6w72gYKolekhTzU62wQ1s4/view" },
   { title: "Qualified the pre-assessment round", event: "Open Source Hackathon 2026, Elite Coders", year: "2026", href: "https://drive.google.com/file/d/14XHTPVLfDspm2CY4xcuDdAe3CMnzhiCL/view" },
   { title: "Participant", event: "International Computer Science Competition (ICSC)", year: "2026", href: "https://drive.google.com/file/d/1fB83YcvRhm2Y9PRmfia8LEVtvHrqvHdu/view" },
   { title: "Participant", event: "DIU AI Project Competition", year: "2026", href: "https://drive.google.com/file/d/1tkRYqyM5MdYnk1L4Sot0OcIMODvlJa0Z/view" },

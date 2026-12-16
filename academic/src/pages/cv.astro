@@ -4,7 +4,6 @@ import Icon from "../components/Icon.astro";
 import Authors from "../components/Authors.astro";
 import { SITE, education, researchExperience, publications, awards, certifications, problemSolving, service, researchSkills, referees } from "../data/academic.js";
 import { skillGroups } from "../data/skills.js";
-import { testimonials } from "../data/testimonials.js";
 ---
 <Base title="Curriculum vitae" description="Curriculum vitae of M. M. Zahid Hasan: education at SUST, research experience, publications, awards, skills and references.">
   <header class="page-head">
@@ -108,18 +107,6 @@ import { testimonials } from "../data/testimonials.js";
       <ul class="award-list">
         {service.map((s) => <li><span class="yr"></span><span><span class="t">{s.role}</span><span class="e">{s.place}</span></span><span></span></li>)}
       </ul>
-    </section>
-
-    <section class="cv-section no-print" id="testimonials" aria-labelledby="ts-t">
-      <h2 id="ts-t">From teammates</h2>
-      <div class="quotes">
-        {testimonials.map((t) => (
-          <figure class="quote">
-            <blockquote>“{t.quote}”</blockquote>
-            <figcaption><img src={t.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /><div>{t.name}<span>{t.relation}</span></div></figcaption>
-          </figure>
-        ))}
-      </div>
     </section>
 
     <section class="cv-section" id="references" aria-labelledby="rf-t">

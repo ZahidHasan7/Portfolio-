@@ -19,7 +19,7 @@ A static, multi-page academic site built with [Astro](https://astro.build). Ther
 All content lives in `src/data/`:
 
 - `academic.js`: profile, interests, publications, experience, education, awards, certificates, service, skills, references, timeline
-- `featuredProjects.js`, `projects.js`, `evidence.js`, `skills.js`, `testimonials.js`: ported from `ai-engineer/src/content` in the Portfolio- repository, plus the EEG Decoder Benchmark
+- `featuredProjects.js`, `projects.js`, `evidence.js`, `skills.js`: ported from `ai-engineer/src/content` in the Portfolio- repository, plus the EEG Decoder Benchmark
 
 To add a paper, add an entry to `publications` in `academic.js` and use one of the values in `STATUS`. To replace the CV, overwrite `public/resume.pdf`.
 
